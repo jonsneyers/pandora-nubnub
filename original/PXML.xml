@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PXML xmlns="http://openpandora.org/namespaces/PXML" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="PXML_schema.xsd">
+<package id="nubnub.wb">
+  <author name="Jon Sneyers" website="http://people.cs.kuleuven.be/~jon.sneyers"/>
+  <version major="1" minor="0" release="4" build="0" type="release"/>
+  <titles>
+    <title lang="en_US">Pandora NubNub!</title>
+  </titles>
+  <descriptions>
+<description lang="en_US">
+You control a creature called "the NubNub". It eats yellow stuff
+to grow. If it grows big enough, you go to the next level.
+The NubNub has to avoid the red stuff, because it hurts and
+makes the NubNub shrink. If the NubNub shrinks too much, it dies.
+
+Eating yellow stuff, but especially green stuff, makes the NubNub
+have more attraction power to better attract yellow stuff.
+Touching blue stuff diminishes attraction power and turns it
+into repulsion, which makes it hard to eat yellow stuff.
+
+Pandora NubNub! is a fast-paced, original arcade-style game
+with simple vector graphics and cool music. It is played with
+both nubs. Supports C4A highscores.
+
+Game idea / coding by _wb_ (2013).
+Music by Jester of Sanity (1990-1993).
+
+v1.0.4 (July 5th, 2013):
+  - Added slow-mo and hyper rounds
+  - Added music for the two new special rounds
+    (now 13 music tracks total)
+  - Special rounds are introduced earlier
+  - Minor scoring changes
+  - Minor tweaks (e.g. more robust C4A)
+v1.0.3 (June 15th, 2013):
+  - Minor gfx tweaks
+  - Fixed vsync, no more flicker
+  - Make sure you have most recent firmware or it may crash!
+v1.0.2 (June 2nd, 2013):
+  - Options menu, configure shoulder button behavior
+  - Graphics are a bit improved (see options menu)
+  - Various small tweaks
+v1.0.1 (May 26th, 2013):
+  - Bugfixes (crashing should not happen again)
+  - Start from any level you have reached
+v1.0.0 (May 24th, 2013): Original release
+</description>
+  </descriptions>
+</package>
+<application id="nubnub.wb.mainapp" appdata="nubnub">
+  <exec command="run"/>
+  <title lang="en_US">NubNub!</title>
+  <author name="Jon Sneyers" website="http://people.cs.kuleuven.be/~jon.sneyers"/>
+  <version major="1" minor="0" release="4" build="0" type="release"/>
+  <osversion major="1" minor="54" release="0" build="0"/>
+<description lang="en_US">
+Pandora NubNub! is a fast-paced, original arcade-style game
+with simple vector graphics and cool music. It is played with
+both nubs.
+</description>
+  <icon src="icon.png"/>
+  <previewpics>
+    <pic src="screenshot.png"/>
+    <pic src="screenshot2.png"/>
+  </previewpics>
+  <licenses>
+    <license name="GPLv3" url="http://www.gnu.org/copyleft/gpl.html" sourcecodeurl="./src/"/>
+  </licenses>
+  <info name="NubNub readme" type="text/plain" src="README"/>-->
+  <categories>
+    <category name="Game">
+	<subcategory name="ArcadeGame"/>
+    </category>
+  </categories>
+</application>
+</PXML>

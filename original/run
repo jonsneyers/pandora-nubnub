@@ -1,0 +1,40 @@
+#!/bin/bash
+
+notify-send -u normal "NubNub!" "Starting Pandora NubNub..." -i `pwd`/icon.png
+
+export LD_LIBRARY_PATH="./:/usr/lib:/lib"
+export SDL_VIDEODRIVER=omapdss
+export SDL_OMAP_FORCE_DOUBLEBUF=1
+export SDL_OMAP_VSYNC=1
+
+NUB0=`cat /proc/pandora/nub0/mode`
+NUB1=`cat /proc/pandora/nub1/mode`
+/usr/pandora/scripts/op_nubchange.sh absolute absolute
+
+
+ulimit -c unlimited
+#ldd ./nubnub
+#valgrind --log-file=vgreport  ./nubnub
+#gdb ./nubnub core
+#./nubnub & sudo perf stat -d -B -p `pidof nubnub`
+#exit
+
+time ./nubnub
+rv=$?
+#echo "rv=$rv"
+echo $NUB0 > /proc/pandora/nub0/mode
+echo $NUB1 > /proc/pandora/nub1/mode
+#exit
+if [ "$rv" = "0" ]; then
+./my_score
+notify-send -u normal "Bye bye!" "Thanks for playing Pandora NubNub!" -i `pwd`/icon.png
+elif [ "$rv" = "100" ]; then
+notify-send -u critical "Too slow!" "Pandora NubNub is running too slow! Please set your CPU speed faster, or reduce graphics detail. NubNub quits to prevent slow-cheating, sorry about that." -i `pwd`/icon.png
+else
+notify-send -u critical "Sorry!" "Pandora NubNub unexpectedly crashed! Please update firmware or submit a bug report." -i `pwd`/icon.png
+fi
+
+
+
+
+

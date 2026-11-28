@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>Pandora NubNub</title>
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root {
+    --bg: #000;
+    --fg: #ddd;
+    --muted: #888;
+    --btn: #1c1c22;
+    --btn-border: #3a3a46;
+    --btn-active: #3a7;
+    --accent: #3a7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.4 system-ui, -apple-system, sans-serif; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #game { position: fixed; inset: 0; }
+  canvas { position: absolute; display: block; outline: none; touch-action: none; background: #000; }
+  #start, #bye { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow-y: auto; gap: 1em; background: #000 center / cover no-repeat; text-align: center; padding: 16px; }
+  #start h1 { margin: 0; font-size: 1.6em; }
+  #start p, #bye p { margin: 0; max-width: 34em; color: var(--muted); }
+  #start button, #bye button { font: inherit; font-size: 1.3em; padding: .55em 1.6em; border-radius: .4em; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  #start button:disabled { opacity: .5; cursor: default; }
+  #keys { font-size: .85em; color: var(--muted); max-width: 34em; }
+  #keys p { margin: 0 0 .6em; }
+  #keys dl { display: grid; grid-template-columns: max-content max-content; gap: .25em .8em; margin: 0 auto; width: max-content; text-align: left; }
+  #keys dt { text-align: right; }
+  #keys dd { margin: 0; }
+  #keys kbd { font: inherit; color: var(--fg); border: 1px solid var(--btn-border); border-radius: .3em; padding: 0 .35em; }
+  /* no keyboard on phones and tablets: don't list the shortcuts there */
+  @media (hover: none) and (pointer: coarse) { #keys .shortcuts { display: none; } }
+  @media not ((hover: none) and (pointer: coarse)) { #keys .touchonly { display: none; } }
+  #rotate { display: none; position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.85); color: var(--fg);
+    align-items: center; justify-content: center; text-align: center; padding: 16px; font-size: 1.3em; }
+  @media (orientation: portrait) and (pointer: coarse) { body.playing #rotate { display: flex; } }
+  #bye { display: none; }
+  #bye.on { display: flex; }
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+</div>
+
+<div id="start">
+  <h1>Pandora NubNub</h1>
+  <p>Steer a two-headed creature with two thumbs: eat the yellow and green stuff, dodge the red and blue stuff. Written in 2013 for the OpenPandora handheld and its two analog nubs, now running in the browser.</p>
+  <button id="go">Play</button>
+  <div id="status" aria-live="polite"></div>
+  <div id="keys">
+    <p>Drag on the left half of the screen to move the red end of the NubNub,<br>
+    and on the right half to move the green end.<br>
+    <span class="touchonly">The L and R buttons change how the NubNub moves (see Help).</span></p>
+    <div class="shortcuts">
+      <p>Keyboard (or a gamepad: two sticks, bumpers):</p>
+      <dl>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>red end (left nub)</dd>
+        <dt><kbd>arrows</kbd></dt><dd>green end (right nub)</dd>
+        <dt><kbd>Q</kbd> or <kbd>left Shift</kbd></dt><dd>L: steer from the middle</dd>
+        <dt><kbd>E</kbd> or <kbd>right Shift</kbd></dt><dd>R: split in two</dd>
+        <dt><kbd>P</kbd></dt><dd>pause</dd>
+        <dt><kbd>Esc</kbd></dt><dd>menu</dd>
+        <dt><kbd>Enter</kbd></dt><dd>select in the menu</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<div id="rotate"><p>&#x21bb;<br>Turn your phone sideways</p></div>
+
+<div id="bye">
+  <p>Thanks for playing Pandora NubNub! Your progress is saved in this browser.</p>
+  <button onclick="location.reload()">Play again</button>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const statusEl = document.getElementById('status');
+
+  // The game draws 800x480; show it as large as possible, centered.
+  function layout() {
+    const W = window.innerWidth, H = window.innerHeight;
+    const scale = Math.min(W / 800, H / 480);
+    const cw = Math.round(800 * scale), ch = Math.round(480 * scale);
+    Object.assign(canvas.style, { left: Math.round((W - cw) / 2) + 'px', top: Math.round((H - ch) / 2) + 'px',
+      width: cw + 'px', height: ch + 'px' });
+  }
+  window.addEventListener('resize', layout);
+  layout();
+
+  // The game downloads right away, but only starts when Play is clicked.
+  let shellReady = false, shellWantPlay = false, shellStatus = '';
+  var Module = {
+    canvas,
+    noInitialRun: true,
+    print: (t) => console.log(t),
+    printErr: (t) => console.warn(t),
+    setStatus: (t) => { shellStatus = t.replace(/\(\d+\/\d+\)/, ''); if (shellWantPlay) statusEl.textContent = shellStatus; },
+    onRuntimeInitialized: () => { shellReady = true; if (shellWantPlay) runGame(); },
+    onGameExit: () => { document.getElementById('bye').classList.add('on'); },
+  };
+  // On phones: fullscreen (no address bar) and landscape. Both need a tap, so they are also
+  // requested again on the next tap after the player left fullscreen.
+  const phone = matchMedia('(pointer: coarse)').matches;
+  async function goFullscreen() {
+    if (!phone) return;
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen)
+        await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
+    } catch (e) { /* not supported (e.g. iPhone): the rotate hint covers it */ }
+  }
+  canvas.addEventListener('pointerup', () => { if (!document.fullscreenElement) goFullscreen(); });
+  document.addEventListener('fullscreenchange', layout);
+
+  // Hide the mouse pointer when it has not moved for a while: it only distracts during play.
+  let cursorTimer = 0;
+  function wakeCursor() {
+    canvas.style.cursor = '';
+    clearTimeout(cursorTimer);
+    cursorTimer = setTimeout(() => { canvas.style.cursor = 'none'; }, 5000);
+  }
+  ['mousemove', 'mousedown'].forEach((e) => canvas.addEventListener(e, wakeCursor));
+  wakeCursor();
+
+  // (names prefixed: the Emscripten script defines its own global run() and friends)
+  function runGame() {
+    document.getElementById('start').remove();
+    canvas.focus();
+    Module.callMain([]);
+  }
+  function start() {
+    document.body.classList.add('playing');
+    goFullscreen();
+    document.getElementById('go').disabled = true;
+    shellWantPlay = true;
+    if (shellReady) runGame(); else statusEl.textContent = shellStatus || 'Loading…';
+  }
+  const gameScript = document.createElement('script');
+  gameScript.src = 'nubnub.js';
+  document.body.appendChild(gameScript);
+
+  // Another tab or the phone's home screen: everything stops, including the sound.
+  // (The game itself pauses too.)
+  document.addEventListener('visibilitychange', () => {
+    const ctxs = [Module.SDL2 && Module.SDL2.audioContext, Module.music && Module.music.ctx].filter(Boolean);
+    if (document.hidden) {
+      ctxs.forEach((c) => { if (c.state === 'running') c.suspend(); });
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      if (Module.speech) Module.speech.until = 0;
+    } else {
+      ctxs.forEach((c) => { if (c.state === 'suspended') c.resume(); });
+    }
+  });
+  document.getElementById('go').addEventListener('click', start);
+  if (location.search.includes('autostart')) start();
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+
+Pandora NubNub 1.0
+==================
+
+You control a creature called "the NubNub". It eats yellow stuff
+to grow. If it grows big enough, you go to the next level.
+The NubNub has to avoid the red stuff, because it hurts and
+makes the NubNub shrink. If the NubNub shrinks too much, it dies.
+
+Eating yellow stuff, but especially green stuff, makes the NubNub
+have more attraction power to better attract yellow stuff.
+Touching blue stuff diminishes attraction power and turns it
+into repulsion, which makes it hard to eat yellow stuff.
+
+tl;dr:  yellow and green = good,
+        red and blue = bad.
+
+
+Below are the default control settings. You can customize this
+in the Options menu. In any case the game is played with the
+two nubs and the two shoulder buttons.
+
+Normal Controls:
+  Use the nubs to control both ends of the NubNub.
+    left nub         move red end of the NubNub
+    right nub        move green end of the NubNub
+
+Left shoulder button held down:
+  Control the NubNub from the middle, this makes it
+  more compact so it is easier to dodge obstacles.
+    left nub         move both ends of the NubNub
+    right nub        move the middle of the NubNub
+
+Right shoulder button held down:
+  The NubNub splits in two independent SubNubs.
+    left nub         move the red SubNub
+    right nub        move the green SubNub
+
+Left and right shoulder buttons held down:
+  The NubNub splits in two SubNubs; they move together.
+    left nub         move the red/green ends of both SubNubs
+    right nub        move the yellow ends of both SubNubs
+
+Other keys:
+    START            Pause the game. You get a nub-test screen
+                     to check the calibration of your nubs.
+    SELECT           Back to the menu.
+    1 or Q           Toggle left shoulder button default
+    BACKSPACE or P   Toggle right shoulder button default
+
+In the menu, you can use left/right on the dpad and the L1/R1
+shoulder buttons to select a starting level. To get the best
+possible score, it is best to start from level 1, but you may
+want to start from later levels for training or fun.
+
+
+Hints:
+
+- Blue stuff is worse than red stuff, even though it does not kill you.
+  Keep your attraction power high!
+
+- When the NubNub is short, it is very quick, but it is also more
+  vulnerable. When it is long, it is slow, but is more resistant
+  to the red stuff. Splitting in SubNubs helps to be more agile.
+
+- In the later levels you will encounter special flashing purple barriers,
+  with a big flashing bonus on both sides. Do not touch the barrier.
+  To get the bonuses, you have to touch both of them at the same time.
+  Otherwise nothing will happen. It's best to split in two SubNubs.
+
+- Blue stuff shrinks on contact, red stuff grows until it becomes
+  more transparent and mostly harmless. So small red stuff is more
+  dangerous than big red stuff; big blue stuff is more dangerous
+  than small blue stuff.
+
+- Some levels are special:
+
+      - Bonus rounds (10,20,25,30,35,...)
+            These levels are much easier than normal levels,
+            they have almost only yellow and green stuff.
+
+      - Survival rounds (9,14,24,34,44,54,...)
+            In these levels, the goal is simply to survive
+            until the timer has counted down to zero.
+            You start with a long NubNub, and there is no
+            yellow stuff to grow back when you are hurt.
+
+      - Slow-mo rounds (13,23,33,43,53,...)
+            Everything moves at half speed in these levels.
+            Other than that, they are like normal levels.
+
+      - Hyper rounds (16,26,36,46,56,...)
+            Everything moves at double speed in these rounds.
+            Other than that, they are like normal levels.
+
+      - Repulsion rounds (17,27,37,47,57,,...)
+            In these levels, the NubNub's attraction force
+            does not work. Instead, it repels the yellow stuff.
+            Try to eat the yellow stuff anyway, as fast as
+            possible because your score goes down with time.
+
+
+Credits:
+
+   This game was conceived and coded by _wb_.
+   As usual, all coding was done on the Pandora itself.
+
+   The music is by Jester of Sanity, and was composed in the
+   early nineties on the Amiga. It is in theProTracker MOD
+   format, which has only 4 channels.
+
+   Licenses:
+     - the game code: GPL v3
+     - the music: CC BY-NC-SA
+     - the sound effects: public domain
+
+   See in-game credits for more details.
+
+   Thanks to the Pandora forum users for their very useful feedback
+   and suggestions!
+
+   In particular, I'd like to thank:
+      Askarus, Binky, Christoph.Krn, CocoCreekFisherman,
+      ekianjo, ingoreis, Monkfish, Moxie, Mr_Loon, Neelix,
+      peelie, ptitSeb, sswam, ZXDunny
+
+   Special thanks to Christoph.Krn for very good and detailed
+   feedback and suggestions.
+

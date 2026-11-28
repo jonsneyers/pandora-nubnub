@@ -1,0 +1,33 @@
+#!/bin/bash
+
+
+#if iwconfig 2>/dev/null | grep -q Link; then
+if ip -o link | grep -v LOOPBACK | grep -q UP; then
+
+echo "Online, checking if we have an improved highscore"
+
+if [ ! -f hiscore ]; then
+echo "No highscore? Weird..."
+exit
+fi
+
+score=`cat hiscore`
+
+if [ ! -f uploadedscore ]; then
+echo 0 > uploadedscore
+fi
+
+if [ "$score" -gt "`cat uploadedscore`" ]; then
+  echo "Uploading new highscore ($score)..."
+  notify-send -u normal "NubNub!" "You have a new highscore: $score points! Uploading score..." -i `pwd`/icon.png
+  if ./sc so push nubnub pandora $score; then
+    echo $score > uploadedscore
+    notify-send -u normal "NubNub!" "Score uploaded!" -i `pwd`/icon.png
+  else
+    notify-send -u normal "NubNub!" "Score upload failed, will try again next time." -i `pwd`/icon.png
+  fi
+fi
+
+else
+echo "No connection, not uploading highscore"
+fi
