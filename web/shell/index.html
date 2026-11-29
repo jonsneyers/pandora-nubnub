@@ -41,6 +41,8 @@
   @media (orientation: portrait) and (pointer: coarse) { body.playing #rotate { display: flex; } }
   #bye { display: none; }
   #bye.on { display: flex; }
+  #code { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); font-size: .8em; color: var(--muted); text-decoration: none; }
+  #code:hover, #code:focus { color: var(--fg); text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -49,6 +51,7 @@
 </div>
 
 <div id="start">
+  <a id="code" href="https://github.com/jonsneyers/pandora-nubnub">Source code</a>
   <h1>Pandora NubNub</h1>
   <p>Steer a two-headed creature with two thumbs: eat the yellow and green stuff, dodge the red and blue stuff. Written in 2013 for the OpenPandora handheld and its two analog nubs, now running in the browser.</p>
   <button id="go">Play</button>
