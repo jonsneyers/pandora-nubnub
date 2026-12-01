@@ -8,6 +8,8 @@ WASD and the arrow keys, or a gamepad).
 Originally written in 2013 for the [OpenPandora](https://en.wikipedia.org/wiki/Pandora_(computer)), a Linux handheld,
 and designed for its two analog "nubs".
 
+More about the Pandora and these games: [Reopening Pandora’s box](https://sneyers.info/mock/en/pandora/), on my blog.
+
 ## What's in here
 
 - [`original/`](original/): the original game as released for the Pandora (C++, SDL 1.2), with the code written by hand by me,
